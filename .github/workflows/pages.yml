@@ -21,6 +21,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build:pages
+      - name: Verify catalogue, enquiry access and admin protection
+        run: node scripts/check-pages-backend.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
@@ -35,3 +37,13 @@ jobs:
       - name: Publish website
         id: deployment
         uses: actions/deploy-pages@v4
+  verify:
+    runs-on: ubuntu-latest
+    needs: deploy
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the public website, routes and compiled assets
+        run: node scripts/check-public-pages.mjs

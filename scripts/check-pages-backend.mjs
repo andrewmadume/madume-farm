@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+const base='https://madume-farm.the-tasseoma-1204.chatgpt.site';
+const origin='https://andrewmadume.github.io';
+const r=await fetch(base+'/api/data',{headers:{Origin:origin}});
+assert.equal(r.status,200,'Public catalogue must be reachable without sign-in');
+assert.equal(r.headers.get('access-control-allow-origin'),origin,'Catalogue must allow the GitHub website origin');
+const data=await r.json();assert.ok(Array.isArray(data.products)&&data.products.length>0,'Catalogue must contain products');console.log('PASS: public catalogue and GitHub cross-origin access');
+const preflight=await fetch(base+'/api/enquiry',{method:'OPTIONS',headers:{Origin:origin,'Access-Control-Request-Method':'POST','Access-Control-Request-Headers':'content-type'}});
+assert.equal(preflight.status,204);assert.equal(preflight.headers.get('access-control-allow-origin'),origin);console.log('PASS: enquiry preflight');
+const invalid=await fetch(base+'/api/enquiry',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:'{}'});assert.equal(invalid.status,400);assert.equal(invalid.headers.get('access-control-allow-origin'),origin);console.log('PASS: enquiry validation and readable error response');
+const blocked=await fetch(base+'/api/enquiry',{method:'POST',headers:{Origin:'https://untrusted.example','Content-Type':'application/json'},body:'{}'});assert.equal(blocked.status,403);assert.equal(blocked.headers.get('access-control-allow-origin'),null);console.log('PASS: unrelated origins remain blocked');
+const admin=await fetch(base+'/api/admin');assert.equal(admin.status,401);console.log('PASS: administrator records remain protected');
