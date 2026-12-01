@@ -1,35 +1,33 @@
 # Madume Farm
 
-Website for Madume Farm, Marondera, Zimbabwe.
+## Public customer website
 
-## Current website
+**[View Madume Farm](https://andrewmadume.github.io/madume-farm/)**
 
-https://madume-farm.the-tasseoma-1204.chatgpt.site
+Agricultural website for Madume Farm, Marondera, Zimbabwe. GitHub Pages serves the public website; the existing public backend supplies live catalogue data and securely stores enquiries.
 
-The deployed website currently requires the owner's ChatGPT sign-in.
+## Deployment
 
-## Features
+The workflow `.github/workflows/pages.yml` deploys the website when changes are pushed to `main`. It builds with `npm ci` and `npm run build:pages`, then publishes `pages-dist/` to GitHub Pages. The Pages source setting should be **GitHub Actions**.
 
-- Responsive farm and produce pages
-- Searchable and filterable produce catalogue
-- Multi-product quotation requests
-- Gallery with category filters and lightbox
-- Password-protected product, gallery and contact administration
-- Enquiries stored in Cloudflare D1
-- Optional configurable email notifications
+The `github-pages/` directory contains the frontend entry point. Routes, assets, sitemap and robots.txt are built for `/madume-farm/`. The current website has no payments.
 
-## Technology and hosting
+## Administration and enquiries
 
-React, TypeScript and Vinext, deployed as a Cloudflare Worker with D1. GitHub stores the source code. GitHub Pages is static hosting and cannot execute the application's API routes, database or administrator backend.
+The password-protected administration area is hosted at https://madume-farm.the-tasseoma-1204.chatgpt.site/admin. Product, gallery and contact changes appear on the GitHub website when visitors refresh. Customer enquiries are stored by this backend, not in this public repository.
+
+The backend permits requests from `https://andrewmadume.github.io`. Administrator APIs retain same-origin checks and password authentication. Secrets, passwords and customer records must never be committed.
 
 ## Development
 
-Requires Node.js 22.13 or newer. Run `npm ci`, then `npm run dev`. See the scripts and hosting manifest for the existing Sites deployment integration.
+Requires Node.js 22.13 or newer.
 
-Set an `ADMIN_PASSWORD` secret for the administrator login. Optional email notifications require `RESEND_API_KEY`, `EMAIL_FROM`, and a recipient email configured in the administration area. Keep secrets in the hosting environment; do not commit them.
+- `npm ci` — install dependencies
+- `npm run dev` — preview the full website and backend
+- `npm run build:pages` — build the GitHub Pages website
+- `npm run dev:pages` — preview the frontend on port 5199
+- `npm run build` — build the Worker backend
 
-Database schema is in `db/schema.ts`; the initial migration is in `drizzle/`. Apply migrations to your D1 database before running API routes.
+Backend source changes must also be deployed through the existing Sites integration; GitHub's Pages workflow only publishes the frontend. Database schema and migrations are in `db/` and `drizzle/`.
 
-## Business information
-
-Only the supplied farm name, location and produce catalogue are represented. Availability, contact details and social accounts remain configurable. Photographs are explicitly illustrative stock photos.
+Email notifications require the secure runtime configuration `RESEND_API_KEY`, `EMAIL_FROM`, and the recipient email in administration. Requests remain stored when email is unavailable. Business contact details and availability remain configurable, and stock photos are clearly marked illustrative.
