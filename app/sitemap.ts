@@ -1,0 +1,1 @@
+export default function sitemap(){return ['','/about','/products','/farming','/gallery','/wholesale','/contact'].map(path=>({url:'https://madume-farm.the-tasseoma-1204.chatgpt.site'+path,lastModified:new Date()}))}

@@ -1,0 +1,1 @@
+export default function robots(){return {rules:{userAgent:'*',allow:'/',disallow:['/admin','/api/']},sitemap:'https://madume-farm.the-tasseoma-1204.chatgpt.site/sitemap.xml'}}
